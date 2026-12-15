@@ -1,18 +1,12 @@
-import axios from 'axios'
+// Demo-mode service: transactions live in the in-memory store.
+import { store } from '../data/store'
 
 export default class TransactionService {
-
-    constructor() {
-        this.api = axios.create({
-            baseURL: process.env.REACT_APP_API_URL,
-            withCredentials: true
-        })
-    }
-
-    newTransaction = transaction => this.api.post('/newTransaction', transaction)
-    getUserTransactions = userId => this.api.get(`/getUserTransactions/${userId}`)
-    getTransactionsByCategory = categoryId => this.api.get(`/getTransactionsByCategory/${categoryId}`)
-    getTransactionsByAccount = accountId => this.api.get(`/getTransactionsByAccount/${accountId}`)
-    editTransaction = (transactionId, transaction) => this.api.put(`/editTransaction/${transactionId}`, transaction)
-    deleteTransaction = transactionId => this.api.delete(`/deleteTransaction/${transactionId}`)
+    newTransaction = transaction => store.newTransaction(transaction)
+    getUserTransactions = userId => store.getUserTransactions(userId)
+    getTransactionsByCategory = categoryId => store.getTransactionsByCategory(categoryId)
+    getTransactionsByAccount = accountId => store.getTransactionsByAccount(accountId)
+    editTransaction = (transactionId, transaction) =>
+        store.editTransaction(transactionId, transaction)
+    deleteTransaction = transactionId => store.deleteTransaction(transactionId)
 }

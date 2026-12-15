@@ -1,17 +1,11 @@
-import axios from 'axios'
+// Demo-mode service: no HTTP, no backend. All auth operations resolve
+// against the in-memory store, so a page refresh resets everything.
+import { store } from '../data/store'
 
 export default class AuthService {
-
-    constructor() {
-        this.api = axios.create({
-            baseURL: process.env.REACT_APP_API_URL,
-            withCredentials: true
-        })
-    }
-
-    signup = user => this.api.post('/signup', user)
-    login = user => this.api.post('/login', user)
-    demoLogin = () => this.api.post('/demo-login')
-    logout = () => this.api.post('/logout')
-    isLoggedIn = () => this.api.get('/loggedin')
+    signup = () => store.signup()
+    login = () => store.login()
+    demoLogin = () => store.demoLogin()
+    logout = () => store.logout()
+    isLoggedIn = () => store.getLoggedInUser()
 }

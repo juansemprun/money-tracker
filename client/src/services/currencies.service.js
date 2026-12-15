@@ -1,13 +1,6 @@
-import axios from 'axios'
+// Demo-mode service: currencies are hardcoded in the seed.
+import { store } from '../data/store'
 
-export default class CurrenciesService {
-
-    constructor() {
-        this.api = axios.create({
-            baseURL: process.env.REACT_APP_API_URL,
-            withCredentials: true
-        })
-    }
-
-    getAllCurrencies = () => this.api.get('/getAllCurrencies')
+export default class CurrencyService {
+    getAllCurrencies = () => store.getAllCurrencies()
 }

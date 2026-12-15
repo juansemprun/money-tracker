@@ -1,14 +1,7 @@
-
-import axios from 'axios'
+// Demo-mode service: profile lives in the in-memory store.
+import { store } from '../data/store'
 
 export default class ProfileService {
-
-    constructor() {
-        this.api = axios.create({
-            baseURL: process.env.REACT_APP_API_URL,
-            withCredentials: true
-        })
-    }
-
-    editProfile = (userId, user) => this.api.put(`editProfile/${userId}`, user)
+    editProfile = (userId, user) => store.editProfile(userId, user)
+    getUserProfile = userId => store.getUserProfile(userId)
 }
