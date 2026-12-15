@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 
 import { useStyles } from './styles/loginForm.styles'
-import { Grid, Button, Typography } from '@material-ui/core'
+import { Grid, Button } from '@material-ui/core'
 
 import authServices from '../../../services/auth.service'
 
@@ -25,20 +25,6 @@ const DemoAccess = props => {
 
   return (
     <Grid container spacing={3} justify="center">
-      <Grid item xs={12}>
-        <Typography variant="h6" gutterBottom>
-          This is a demonstration app
-        </Typography>
-        <Typography variant="body1" color="textSecondary" paragraph>
-          Everything you see is seeded sample data that lives only in your browser:
-          accounts, categories and six months of transactions.
-          You can create, edit and delete freely — when you refresh the page,
-          everything goes back to the original sample data.
-        </Typography>
-        <Typography variant="body2" color="textSecondary" style={{ padding: 12, marginBottom: 16 }}>
-            No account or password is needed. Nothing you do here is saved or shared.
-        </Typography>
-      </Grid>
       <Grid item xs={12}>
         <Button
           color="primary"
