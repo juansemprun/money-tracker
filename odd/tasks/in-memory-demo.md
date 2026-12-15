@@ -8,14 +8,15 @@
 - S5: "podemos cambiar el form inicial con el banner que diga que es una app de demostracion y que simplemente le de al boton de acceder y lo lleve al dashboard" — the login screen becomes a demo notice with a single "Access demo" button leading straight to the dashboard; no username/password form, no signup.
 
 ## Tasks
-- T1 (S2) inline — Seed data module: deterministic in-memory dataset (user, currencies, account types, accounts, categories, ~6 months of transactions) mirroring demo.service.js shapes. Commit: feat(client): add in-memory seed data store
-- T2 (S2,S3) inline — Reimplement the 8 client services as async in-memory store operations with the same response.data shapes (populated account/category/currency, client-side balance math preserved). Commit: with T1 slice.
-- T3 (S5) inline — Login screen: demo banner + "Access demo" button → dashboard; remove signup route/links. Commit: feat(client): demo access screen replaces login/signup
-- T4 (S3,S4) inline — Persistent demo banner visible in the authenticated app. Commit: with T3 slice.
-- T5 (S1) inline — Deployment: client as static site (vercel.json SPA rewrites), drop REACT_APP_API_URL usage. Commit: chore(client): static deployment config
-- T6 (S3,S4) inline — Verify: production build passes; run dev and exercise CRUD + refresh reset through the UI.
+- T1 (S2) inline, commit 02da630 — Seed data module: deterministic in-memory dataset (user, currencies, account types, accounts, categories, ~6 months of transactions) mirroring demo.service.js shapes.
+- T2 (S2,S3) inline, commit 02da630 — The 8 client services now delegate to client/src/data/store.js (same response.data shapes, populated account/category/currency refs, client-side balance math preserved).
+- T3 (S5) inline, commit 60a27fe — Login screen is now a demo notice (LogInForm.js rewritten) with a single "Access demo" button → dashboard; signup route removed; login/signup reject (closed).
+- T4 (S3,S4) inline, commit 60a27fe — Persistent DemoBanner fixed at the bottom of the authenticated app.
+- T5 (S1) inline, commit cfc0bc4 — client/vercel.json SPA rewrites for static deploy; no REACT_APP_API_URL anywhere in client.
+- T6 (S3,S4) inline — Verified: `npm run build` exit 0; 12/12 jest tests in src/data/store.test.js (CRUD flows, populated shapes, refresh reset via jest.resetModules); static build served and main bundle contains the store. Slice boundary note: 715 lines in the first commit (store+services are one behavior unit).
 
 ## Log
 - L1: "hola, no recuerdo en que quedamos. Pero quiero hacer algunos cambios en este proyecto. Ahora mismo funciona con una base de datos de mongodb conectada con mongo atlas. Me quiero quitar el dolor de cabeza de tener la base de datos activa. Creo que me gustaría usar datos que esten ya en la app, que la app sea aun funcional que puedas añadir, eliminar, editar etc, pero cuando refresques todo vuelva con los datos de antes. La idea es que sea una app para mostrar, quizas que haya un banner que diga eso claramente. Antes de hacer cualquier cosa primero crea una rama y desde ahi trabajamos"
 - L2: clarification — the app will be deployed publicly as a showcase; data hardcoded in the project (frontend), not from mongo; CRUD works for testing but nothing persists; refresh restores seed; login screen becomes demo banner + access button.
 - L3: decision — data lives in the frontend (in-memory store); Vercel static deploy; server/ left intact but unused. mongodb-memory-server rejected.
+- L4: implemented on feat/in-memory-demo-data — commits 02da630 (store+services, 715 lines), 60a27fe (demo access screen + banner), cfc0bc4 (static deploy config), 1913c7a (this doc). Verification: production build exit 0; store.test.js 12/12 green (CRUD, populated shapes, refresh reset); static smoke serve OK. Session is per page-load: refresh always returns to the demo login (no persisted session), consistent with data reset.
