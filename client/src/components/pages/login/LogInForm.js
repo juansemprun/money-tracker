@@ -1,23 +1,18 @@
 import React, { useState } from 'react'
 
 import { useStyles } from './styles/loginForm.styles'
-import { Grid, Button, TextField, Typography } from '@material-ui/core'
-
-import { useForm } from 'react-hook-form'
+import { Grid, Button, Typography } from '@material-ui/core'
 
 import authServices from '../../../services/auth.service'
 
-// Custom components
-import SnackBar from './../../shared/snackBar/SnackBar'
-
-const SignUpForm = props => {
+// Demo access panel: no credentials, a single button into the dashboard.
+// Every visitor explores the same seeded, non-persistent dataset.
+const DemoAccess = props => {
   const classes = useStyles()
-  const [handleSnackBar, setHandleSnackBar] = useState(false)
-  const [demoLoading, setDemoLoading] = useState(false)
-  const { register, handleSubmit, errors } = useForm()
+  const [accessing, setAccessing] = useState(false)
 
-  const onDemoLogin = () => {
-    setDemoLoading(true)
+  const onAccessDemo = () => {
+    setAccessing(true)
     const authService = new authServices()
     authService
       .demoLogin()
@@ -25,78 +20,40 @@ const SignUpForm = props => {
         props.saveUser(response.data)
         props.history.push('/dashboard')
       })
-      .catch(() => {
-        setDemoLoading(false)
-        setHandleSnackBar(true)
-      })
-  }
-
-  const onSubmit = formData => {
-    const authService = new authServices()
-    authService
-      .login(formData)
-      .then(response => {
-        props.saveUser(response.data)
-        props.history.push('/dashboard')
-      })
-      .catch(() => setHandleSnackBar(true))
+      .catch(() => setAccessing(false))
   }
 
   return (
-    <form className={classes.form} onSubmit={handleSubmit(onSubmit)} >
-      <Grid container spacing={2} >
-        <Grid item xs={12}>
-          <TextField
-            label="Username"
-            name="username"
-            variant="outlined"
-            fullWidth
-            autoFocus
-            error={errors.username ? true : false}
-            inputRef={register({ required: true })}
-          />
-        </Grid>
-        <Grid item xs={12}>
-          <TextField
-            label="Password"
-            name="password"
-            type="password"
-            variant="outlined"
-            fullWidth
-            error={errors.password ? true : false}
-            inputRef={register({ required: true })}
-          />
-        </Grid>
+    <Grid container spacing={3} justify="center">
+      <Grid item xs={12}>
+        <Typography variant="h6" gutterBottom>
+          This is a demonstration app
+        </Typography>
+        <Typography variant="body1" color="textSecondary" paragraph>
+          Everything you see is seeded sample data that lives only in your browser:
+          accounts, categories and six months of transactions.
+          You can create, edit and delete freely — when you refresh the page,
+          everything goes back to the original sample data.
+        </Typography>
+        <Typography variant="body2" color="textSecondary" style={{ padding: 12, marginBottom: 16 }}>
+            No account or password is needed. Nothing you do here is saved or shared.
+        </Typography>
       </Grid>
-      <Button
-        type="submit"
-        color="primary"
-        variant="contained"
-        fullWidth
-        className={classes.submit}
-      >
-        Log in
-      </Button>
-      <Button
-        variant="outlined"
-        color="secondary"
-        fullWidth
-        className={classes.submit}
-        onClick={onDemoLogin}
-        disabled={demoLoading}
-      >
-        {demoLoading ? 'Preparing demo data…' : 'Try the demo user'}
-      </Button>
-      <Grid container justify="flex-end">
-        <Grid item>
-          <Typography variant="body2" color="textSecondary">
-            Registration is closed — try the demo user above
-          </Typography>
-        </Grid>
+      <Grid item xs={12}>
+        <Button
+          color="primary"
+          variant="contained"
+          size="large"
+          fullWidth
+          className={classes.submit}
+          onClick={onAccessDemo}
+          disabled={accessing}
+        >
+          {accessing ? 'Preparing demo data…' : 'Access demo'}
+        </Button>
       </Grid>
-      {handleSnackBar && <SnackBar severity="error" message="Incorrect username or password" handleSnackBar={() => setHandleSnackBar()} />}
-    </form>
+    </Grid>
   )
 }
 
-export default SignUpForm
+export default DemoAccess
