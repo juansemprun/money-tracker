@@ -1,13 +1,6 @@
-import axios from 'axios'
+// Demo-mode service: catalog data is hardcoded in the seed.
+import { store } from '../data/store'
 
-export default class AccountTypesService {
-
-    constructor() {
-        this.api = axios.create({
-            baseURL: process.env.REACT_APP_API_URL,
-            withCredentials: true
-        })
-    }
-
-    getAllAccountTypes = () => this.api.get('/getAllAccountTypes')
+export default class AccountTypeService {
+    getAllAccountTypes = () => store.getAllAccountTypes()
 }

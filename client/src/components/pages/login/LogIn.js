@@ -1,7 +1,7 @@
 import React from 'react'
 
 import { useStyles } from './styles/login.styles'
-import LockOutlinedIcon from '@material-ui/icons/LockOutlined'
+import VisibilityOutlinedIcon from '@material-ui/icons/VisibilityOutlined'
 import { Avatar, CssBaseline, Typography, Grid, Paper } from '@material-ui/core'
 
 // Custom Components
@@ -17,10 +17,10 @@ const LogIn = props => {
       <Grid item xs={12} sm={6} md={5} component={Paper} elevation={6} square>
         <div className={classes.paper}>
           <Avatar className={classes.avatar}>
-            <LockOutlinedIcon />
+            <VisibilityOutlinedIcon />
           </Avatar>
           <Typography component="h1" variant="h4" className={classes.title}>
-            Log in
+            Money Tracker
           </Typography>
           <LogInForm {...props} />
         </div>

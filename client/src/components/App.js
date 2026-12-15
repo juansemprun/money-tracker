@@ -4,7 +4,6 @@ import { Switch, Route, Redirect } from 'react-router-dom'
 // Custom Components
 import Navbar from './layout/navbar/Navbar'
 import Footer from './layout/footer/Footer'
-import SignUp from './pages/signup/SignUp'
 import LogIn from './pages/login/LogIn'
 import Dashboard from './pages/dashboard/Dashboard'
 import Transactions from './pages/transactions/Transactions'
@@ -13,6 +12,7 @@ import Categories from './pages/categories/Categories'
 import Profile from './pages/profile/Profile'
 
 import SnackBar from './shared/snackBar/SnackBar'
+import DemoBanner from './shared/demoBanner/DemoBanner'
 
 import authServices from './../services/auth.service'
 
@@ -37,10 +37,9 @@ function App() {
     <>
       {loggedInUser ? <Navbar saveUser={saveUser} loggedInUser={loggedInUser} /> : null}
       <Switch>
-        <Route path="/" exact render={() => loggedInUser ? <LogIn /> : <Redirect to="/login" />} />
+        <Route path="/" exact render={() => loggedInUser ? <Redirect to="/dashboard" /> : <Redirect to="/login" />} />
 
-        <Route path="/login" render={props => <LogIn saveUser={saveUser} {...props} />} />
-        <Route path="/signup" render={props => <SignUp saveUser={saveUser} {...props} />} />
+        <Route path="/login" render={props => loggedInUser ? <Redirect to="/dashboard" /> : <LogIn saveUser={saveUser} {...props} />} />
 
         <Route path="/dashboard" render={props => loggedInUser ? <Dashboard loggedInUser={loggedInUser} {...props} /> : <Redirect to="/login" />} />
         <Route path="/transactions" render={props => loggedInUser ? <Transactions loggedInUser={loggedInUser} {...props} /> : <Redirect to="/login" />} />
@@ -49,6 +48,7 @@ function App() {
         <Route path="/profile" render={props => loggedInUser ? <Profile loggedInUser={loggedInUser} {...props} /> : <Redirect to="/login" />} />
         {/* <Footer /> */}
       </Switch>
+      {loggedInUser && <DemoBanner />}
       {loggedInUser && <SnackBar severity="success" message={`Welcome! ${loggedInUser.name}`} handleSnackBar={() => setHandleSnackBar()} />}
     </>
   )
